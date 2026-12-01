@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>David &amp; Krishini · Mariage</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Marcellus&family=Jost:wght@300;400;500&display=swap">
+<style>
+/* VOICE: tendre, solennel, festif
+   IDEA: la même carte que le faire-part du 27, mais sur papier ivoire et or, comme un temple en marbre blanc
+   PICTURE: l'animation Higgsfield (paons, porte, allée de bananiers, lampes) en ouverture, puis sa fin en boucle
+   COLOUR/TYPE: ivoire, or ancien, rouge kumkum, vert bananier · Pinyon Script, Marcellus, Jost
+   LAYOUT: une colonne de 480 px façon téléphone, sections séparées par un petit ornement doré */
+:root{
+  --paper:#FBF7EE;--ink:#3E2E1E;--ink-soft:#7A6A55;
+  --gold:#B08A3E;--gold-soft:#D9C08A;--kumkum:#A8202A;--leaf:#4E6B2F;--lotus:#E7A3B1;--line:#E8DCC4;
+  --f-script:"Pinyon Script","Brush Script MT",cursive;
+  --f-display:"Marcellus","Cormorant Garamond",Georgia,serif;
+  --f-body:"Jost","Avenir Next","Segoe UI",system-ui,sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--paper)}
+body{color:var(--ink);font-family:var(--f-body);font-weight:300;font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
+img,video{max-width:100%;display:block}
+.fade-y{-webkit-mask-image:linear-gradient(to bottom,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(to bottom,transparent,#000 12%,#000 88%,transparent)}
+
+/* Card */
+.card{max-width:480px;margin:0 auto;background:var(--paper);overflow:hidden}
+.pad{padding-left:max(24px,env(safe-area-inset-left,0px));padding-right:max(24px,env(safe-area-inset-right,0px))}
+section{position:relative}
+.center{text-align:center}
+.eyebrow{font-family:var(--f-display);font-size:.74rem;letter-spacing:.3em;text-transform:uppercase;color:var(--gold)}
+h2{font-family:var(--f-script);font-weight:400;font-size:2.9rem;line-height:1.1;color:var(--kumkum);margin:.2rem 0 0;text-wrap:balance}
+.lede{max-width:34ch;margin:1rem auto 0;color:var(--ink-soft)}
+.tbc{display:inline-block;margin-top:.5rem;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);border:1px dashed var(--gold-soft);border-radius:99px;padding:.2rem .7rem}
+
+/* Hero: intro video (0 to 12 s), then a seamless loop of the final fixed shot */
+.hero{position:relative;height:100vh;height:100svh;min-height:540px;background:#efe4cf url(media/poster.jpg) center/cover no-repeat}
+.hero video{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover}
+#loop{visibility:hidden}
+.hero.looping #loop{visibility:visible}
+.hero.looping #intro{visibility:hidden}
+.hero::after{content:"";position:absolute;inset:auto 0 0;height:14%;background:linear-gradient(transparent,var(--paper));pointer-events:none}
+html.locked,html.locked body{overflow:hidden;overscroll-behavior:none;touch-action:none;height:100%}
+html.locked body{position:fixed;top:0;left:0;right:0}
+.opening-cta{position:absolute;z-index:3;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;transition:opacity .5s ease}
+.hero.playing .opening-cta,.hero.open .opening-cta{opacity:0;pointer-events:none}
+.seal{position:relative;width:124px;height:124px;border:0;padding:0;cursor:pointer;background:url(media/sceau-or.png) center/contain no-repeat;color:transparent;font-size:0;filter:drop-shadow(0 6px 10px rgba(90,60,15,.35));animation:sealPulse 2.2s ease-in-out infinite;-webkit-tap-highlight-color:transparent}
+.seal::before,.seal::after{content:"";position:absolute;inset:6%;border-radius:50%;border:2px solid rgba(255,246,220,.95);box-shadow:0 0 18px 4px rgba(214,170,80,.55);opacity:0;animation:sealRing 2.2s ease-out infinite;pointer-events:none}
+.seal::after{animation-delay:1.1s}
+.seal:active{transform:scale(.94)}
+.seal:focus-visible{outline:3px solid var(--kumkum);outline-offset:4px}
+.seal-label{margin-top:.7rem;cursor:pointer;white-space:nowrap;font-family:var(--f-display);font-size:.68rem;letter-spacing:.24em;text-transform:uppercase;color:var(--ink);background:rgba(251,247,238,.9);padding:.35rem .9rem;border-radius:99px}
+@keyframes sealPulse{0%,100%{transform:scale(1) rotate(0)}50%{transform:scale(1.08) rotate(-3deg);filter:drop-shadow(0 6px 10px rgba(90,60,15,.35)) drop-shadow(0 0 22px rgba(255,226,160,.95))}}
+@keyframes sealRing{0%{transform:scale(.85);opacity:.9}100%{transform:scale(1.9);opacity:0}}
+.hero-text{position:absolute;z-index:2;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;pointer-events:none}
+.hero-text::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 85% 60% at 50% 50%,rgba(38,22,8,.62) 0%,rgba(38,22,8,.42) 55%,rgba(38,22,8,.12) 100%);opacity:0;transition:opacity 2s ease}
+.hero.reveal .hero-text::before{opacity:1}
+.hcard{max-width:400px;width:100%;padding:2rem 1.6rem;position:relative;color:#FFF6E6;text-shadow:0 1px 3px rgba(20,10,0,.75),0 0 18px rgba(20,10,0,.45)}
+.hcard .r{opacity:0;transform:translateY(8px);transition:opacity .9s ease,transform .9s ease}
+.hero.reveal .hcard .r{opacity:1;transform:none}
+.hero.reveal .hcard .r:nth-child(1){transition-delay:.6s}.hero.reveal .hcard .r:nth-child(2){transition-delay:1.2s}.hero.reveal .hcard .r:nth-child(3){transition-delay:1.7s}.hero.reveal .hcard .r:nth-child(4){transition-delay:2.4s}.hero.reveal .hcard .r:nth-child(5){transition-delay:2.8s}.hero.reveal .hcard .r:nth-child(6){transition-delay:3.2s}.hero.reveal .hcard .r:nth-child(7){transition-delay:3.6s}.hero.reveal .hcard .r:nth-child(8){transition-delay:4s}.hero.reveal .hcard .r:nth-child(9){transition-delay:4.6s}.hero.reveal .hcard .r:nth-child(10){transition-delay:4.9s}
+.hero.reset .hero-text::before,.hero.reset .hcard .r{transition:none}
+.hcard .verse{font-style:italic;color:#F3DFA8;font-size:.98rem;margin:0 0 .9rem}
+.hcard .verse span{display:block;font-style:normal;font-size:.68rem;letter-spacing:.24em;text-transform:uppercase;margin-top:.3rem;color:#FFF6E6;opacity:.85}
+.hcard .lead{font-size:.95rem;margin:0 0 .35rem}
+.hcard .who-name{font-family:var(--f-script);font-size:clamp(2.5rem,11vw,3.1rem);line-height:1.05;color:#F1D58A;margin-top:.5rem}
+.hcard .who-par{font-size:.82rem;color:rgba(255,246,230,.92)}
+.hcard .who-amp{font-family:var(--f-script);font-size:1.8rem;color:#F1D58A;margin:.2rem 0 -.2rem}
+.hcard .date-line{display:block;margin-top:1.1rem;color:#FFF6E6}
+.hcard .place-line{display:block;margin-top:.25rem;color:#F3DFA8}
+.hero .eyebrow{color:var(--ink-soft)}
+.names{font-family:var(--f-script);font-weight:400;color:var(--kumkum);font-size:clamp(2.2rem,10vw,3.1rem);line-height:.95;margin:.3rem 0 .2rem}
+.names .amp{display:block;font-size:.55em;color:var(--gold)}
+.date-line{font-family:var(--f-display);letter-spacing:.3em;font-size:.95rem}
+.place-line{font-family:var(--f-display);letter-spacing:.18em;font-size:.72rem;text-transform:uppercase;color:var(--ink-soft)}
+
+/* Ornament between sections: a small gold lamp between two gold lines */
+.sep{display:flex;justify-content:center;align-items:center;gap:12px;padding:1.4rem 24px}
+.sep img{width:min(240px,62vw);height:auto;display:block}
+
+.invite{padding-block:1.2rem .4rem}
+.invite p{max-width:32ch;margin:.9rem auto 0;font-size:1.02rem}
+.invite .sig{font-family:var(--f-script);font-size:1.9rem;color:var(--kumkum);margin-top:1rem}
+
+/* Date */
+.cal{margin:1.1rem auto 0;max-width:330px}
+.cal-head{display:flex;justify-content:space-between;font-family:var(--f-display);letter-spacing:.2em;text-transform:uppercase;font-size:.8rem;color:var(--ink-soft);margin-bottom:.7rem}
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center;font-variant-numeric:tabular-nums}
+.cal-grid .dow{font-size:.7rem;letter-spacing:.1em;color:var(--ink-soft);padding-bottom:.3rem}
+.cal-grid .d{padding:.42rem 0;font-size:.92rem;border-radius:50%}
+.cal-grid .d.wed{background:var(--kumkum);color:#FFF6EA;font-weight:500;position:relative}
+.cal-grid .d.wed::after{content:"";position:absolute;inset:-4px;border:1px solid var(--gold-soft);border-radius:50%}
+.countdown{display:flex;justify-content:center;gap:.6rem;margin-top:1.3rem}
+.cd{min-width:66px;padding:.5rem .3rem}
+.cd b{display:block;font-family:var(--f-display);font-weight:400;font-size:1.6rem;color:var(--kumkum);font-variant-numeric:tabular-nums;line-height:1.1}
+.cd span{font-size:.66rem;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-soft)}
+
+/* Venue */
+.where .venue{font-family:var(--f-display);font-size:1.3rem;margin-top:1rem}
+.where address{font-style:normal;color:var(--ink-soft)}
+.vday{margin-top:1.6rem}.vday+.vday{padding-top:1.6rem;border-top:1px solid rgba(176,138,62,.3);max-width:300px;margin-inline:auto}
+.vdate{font-family:var(--f-display);letter-spacing:.22em;text-transform:uppercase;font-size:.72rem;color:var(--gold)}
+.vday .venue{margin-top:.3rem}
+.vtimes{list-style:none;margin:.7rem 0 0;padding:0;display:grid;gap:.25rem}
+.vtimes li{font-size:1rem;color:var(--ink)}.vtimes b{font-family:var(--f-display);color:var(--kumkum);font-weight:600;margin-right:.45rem}
+.btn{display:inline-block;margin-top:1.2rem;padding:.75rem 1.5rem;border-radius:99px;border:1px solid var(--kumkum);color:var(--kumkum);text-decoration:none;font-family:var(--f-display);letter-spacing:.16em;text-transform:uppercase;font-size:.74rem;background:transparent;cursor:pointer;min-height:44px}
+.btn:hover,.btn:focus-visible{background:var(--kumkum);color:#FFF6EA;outline:none}
+.btn.solid{background:var(--kumkum);color:#FFF6EA}
+.btn.solid:hover,.btn.solid:focus-visible{background:#86161F}
+.where .pano{width:100%;margin-top:1rem}
+
+/* Programme */
+.frame{border:1px solid var(--gold-soft);border-radius:18px;padding:1.6rem 1rem 1.4rem;margin-inline:4px;background:rgba(255,255,255,.4)}
+.timeline{list-style:none;margin:1.4rem auto 0;padding:0;max-width:290px;position:relative;text-align:left}
+.timeline::before{content:"";position:absolute;left:62px;top:.6rem;bottom:.6rem;width:1px;background:linear-gradient(var(--gold),var(--kumkum),var(--gold-soft))}
+.timeline li{display:grid;grid-template-columns:52px 1fr;gap:22px;padding-bottom:1.4rem;position:relative}
+.timeline li:last-child{padding-bottom:0}
+.timeline time{font-family:var(--f-display);color:var(--kumkum);text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.timeline li::after{content:"";position:absolute;left:57px;top:.55rem;width:11px;height:11px;border-radius:50%;background:var(--paper);border:2px solid var(--gold)}
+.timeline strong{display:block;font-family:var(--f-display);font-weight:400;font-size:1.06rem}
+.timeline small{color:var(--ink-soft);font-size:.86rem}
+
+/* Dress code */
+.swatches{display:flex;flex-wrap:wrap;justify-content:center;gap:14px 10px;margin:1.3rem auto 0;max-width:340px;padding:0;list-style:none}
+.swatches li{width:72px;text-align:center;font-family:var(--f-script);font-size:1.15rem;line-height:1.1}
+.swatches i{display:block;width:52px;height:52px;margin:0 auto .3rem;border-radius:50%;background:var(--c);box-shadow:inset 0 -6px 12px rgba(0,0,0,.12),0 0 0 3px var(--paper),0 0 0 4px var(--gold-soft)}
+
+/* RSVP */
+form{display:grid;gap:1rem;margin-top:1.6rem;text-align:left}
+label{display:grid;gap:.35rem;font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-soft)}
+input,select,textarea{font:inherit;font-size:1rem;letter-spacing:0;text-transform:none;color:var(--ink);background:rgba(255,255,255,.6);border:1px solid var(--line);border-radius:12px;padding:.7rem .8rem;width:100%}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--gold-soft);border-color:var(--gold)}
+.choice{display:flex;gap:.6rem}
+.choice label{flex:1;display:block;cursor:pointer}
+.choice input{position:absolute;opacity:0;width:1px;height:1px}
+.choice span{display:block;text-align:center;padding:.75rem .4rem;border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.6);font-size:.82rem;letter-spacing:.06em;text-transform:none;color:var(--ink)}
+.choice input:checked+span{border-color:var(--kumkum);background:#FBE9E6;color:var(--kumkum)}
+.choice input:focus-visible+span{outline:2px solid var(--gold)}
+form .btn{justify-self:center;margin-top:.4rem}
+.field-note{font-size:.78rem;letter-spacing:0;text-transform:none;color:var(--ink-soft)}
+.counts{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}
+.counts[hidden],#telField[hidden]{display:none}
+.count-note{grid-column:1/-1;margin:0;font-size:.8rem;color:var(--ink-soft);text-align:center}
+.thanks{text-align:center;padding:1.4rem;border:1px dashed var(--gold);border-radius:16px;margin-top:1.6rem}
+.thanks p{margin:.3rem 0 0}
+
+/* Footer */
+.end .names{font-size:3rem}
+.end img{width:100%;margin-top:1rem}
+.replay{background:none;border:0;color:var(--ink-soft);font:inherit;font-size:.82rem;text-decoration:underline;cursor:pointer;margin-top:.6rem;min-height:44px}
+@media (prefers-reduced-motion:reduce){.seal,.seal::before,.seal::after{animation:none}}
+.music-btn{position:fixed;z-index:40;right:max(14px,env(safe-area-inset-right));bottom:max(14px,env(safe-area-inset-bottom));width:46px;height:46px;border-radius:50%;border:1px solid var(--gold-soft);background:rgba(251,247,238,.92);color:var(--kumkum);display:grid;place-items:center;cursor:pointer;box-shadow:0 4px 14px rgba(62,46,30,.18);opacity:0;pointer-events:none;transition:opacity .5s ease;-webkit-tap-highlight-color:transparent}
+.music-btn.show{opacity:1;pointer-events:auto}
+.music-btn svg{width:22px;height:22px}
+.music-btn .off{display:none}
+.music-btn[aria-pressed="true"] .on{display:none}
+.music-btn[aria-pressed="true"] .off{display:block}
+.hcard .scroll-cue{display:inline-grid;place-items:center;width:46px;height:46px;margin-top:1.2rem;border-radius:50%;border:1px solid rgba(241,213,138,.7);color:#F1D58A;pointer-events:auto;text-decoration:none;-webkit-tap-highlight-color:transparent}
+.hcard .scroll-cue svg{width:24px;height:24px;animation:cue 1.8s ease-in-out infinite}
+@keyframes cue{0%,100%{transform:translateY(-3px)}50%{transform:translateY(4px)}}
+.hero.reveal .hcard .r:nth-child(11){transition-delay:5.6s}
+@media (prefers-reduced-motion:reduce){.hcard .scroll-cue svg{animation:none}}
+.end-msg{font-family:var(--f-display);font-size:1.25rem;line-height:1.5;max-width:30ch;margin:0 auto;color:var(--ink)}
+.end-sign{margin:1.3rem 0 0;font-size:.95rem;color:var(--ink-soft)}.end-sign span{display:inline-block;margin-top:.2rem;font-family:var(--f-display);font-size:1.2rem;color:var(--kumkum)}
+
+/* Thème vert émeraude et or (essai) */
+:root{--paper:#123A2B;--ink:#F5ECD4;--ink-soft:#BFCBB6;--gold:#D9B86A;--gold-soft:#A88A47;--kumkum:#E6C47A;--line:rgba(217,184,106,.35)}
+html,body{background:#0E2F23}
+.card{background:radial-gradient(120% 60% at 50% 30%,#18493A 0%,#123A2B 55%,#0E2F23 100%);background-attachment:local}
+.card>section:not(.hero),.card>.sep{background:transparent}
+.cal-grid .d.wed{color:#123A2B}
+.btn:hover,.btn:focus-visible,.btn.solid{color:#123A2B}
+.music-btn{background:rgba(18,58,43,.92)}
+.vday+.vday{border-top-color:rgba(217,184,106,.35)}
+.end img{width:calc(100% - 64px);margin:1.6rem auto 2.4rem;border:2px solid var(--gold);border-radius:999px 999px 14px 14px;box-shadow:0 0 0 6px #123A2B,0 0 0 7px rgba(217,184,106,.5);-webkit-mask-image:none;mask-image:none}
+.seal-label{background:rgba(18,58,43,.88);color:#F5ECD4}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="lamp" viewBox="0 0 34 40"><path d="M17 2c2.6 3.2 3.4 5.6 0 8.6C13.6 7.6 14.4 5.2 17 2z" fill="#E9A23B"/><path d="M17 4.5c1.2 1.7 1.4 3 0 4.4-1.4-1.4-1.2-2.7 0-4.4z" fill="#FFE2A0"/><path d="M6 14h22l-3 4H9z" fill="#B08A3E"/><path d="M15.5 18h3v12h-3z" fill="#B08A3E"/><path d="M10 31h14l2 4H8z" fill="#B08A3E"/><path d="M6 36h22v2H6z" fill="#D9C08A"/></symbol>
+</svg>
+<main class="card">
+  <section class="hero" id="hero">
+    <video id="loop" src="media/boucle-ar.mp4" muted loop playsinline preload="auto" aria-hidden="true"></video>
+    <video id="intro" src="media/intro.mp4" muted playsinline preload="auto" aria-label="Animation peinte : deux paons font la roue devant une porte de marbre blanc et or, puis la caméra avance dans une allée de bananiers où s'allument des lampes en laiton"></video>
+    <div class="opening-cta">
+      <button class="seal" id="openBtn" aria-label="Ouvrir le faire-part"></button>
+      <span class="seal-label" aria-hidden="true" onclick="document.getElementById('openBtn').click()">Ouvrez ici</span>
+    </div>
+    <div class="hero-text pad">
+      <div class="hcard">
+        <p class="r verse">« Ce que Dieu a uni, que l’homme ne le sépare pas. »<span>Marc 10:9</span></p>
+        <p class="r lead">Avec la grâce et les bénédictions de Dieu,</p>
+        <p class="r lead">Vous êtes chaleureusement invités à célébrer le mariage béni de</p>
+        <div class="r who-name">Krishini</div>
+        <div class="r who-par">Fille de M. Sangaren et de Mme Danila Rungasamy</div>
+        <div class="r who-amp">&amp;</div>
+        <div class="r who-name">David</div>
+        <div class="r who-par">Fils de M. Bernard et de Mme Patricia Rollier</div>
+        <span class="r date-line" id="heroDate">Date à confirmer</span>
+        <span class="r place-line" id="heroPlace">Île Maurice</span>
+        <a class="r scroll-cue" href="#suite" aria-label="Découvrir la suite"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></a>
+      </div>
+    </div>
+  </section>
+  <div id="suite"></div>
+
+    <div class="sep" aria-hidden="true"><img src="media/lotus-sep.png" alt=""></div>
+  <section class="when pad center" aria-labelledby="t-when">
+    <span class="eyebrow">Les grands jours</span>
+    <h2 id="t-when">À confirmer</h2>
+    <div id="dateBlock" hidden>
+      <div class="cal" id="calWrap"><div class="cal-head"><span id="calMonth"></span><span id="calYear"></span></div><div class="cal-grid" id="cal"></div></div>
+      <div class="countdown"><div class="cd"><b id="cd-d">0</b><span>jours</span></div><div class="cd"><b id="cd-h">0</b><span>heures</span></div><div class="cd"><b id="cd-m">0</b><span>min</span></div></div>
+    </div>
+    <span class="tbc" id="dateTbc">Date et heure à venir</span>
+  </section>
+
+  <div class="sep" aria-hidden="true"><img src="media/lotus-sep.png" alt=""></div>
+  <section class="where center" aria-labelledby="t-where">
+    <div class="pad">
+      <span class="eyebrow">Où nous retrouver</span>
+      <h2 id="t-where">Les lieux</h2>
+      <div class="vday">
+        <span class="vdate">Samedi 25 décembre</span>
+        <div class="venue">Crimson Banquet Hall</div>
+        <address>Pont Bon Dieu Road, Brisée Verdière</address>
+        <ul class="vtimes"><li><b>19h</b>Un dîner sera servi à cette occasion</li></ul>
+        <a class="btn" href="https://www.google.com/maps/search/?api=1&query=Crimson+Banquet+Hall+Pont+Bon+Dieu+Road+Bris%C3%A9e+Verdi%C3%A8re+Mauritius" target="_blank" rel="noopener">Voir sur la carte</a>
+      </div>
+      <div class="vday">
+        <span class="vdate">Dimanche 26 décembre</span>
+        <div class="venue">Water’s Edge Banquet Hall</div>
+        <address>Ilot, Calebasses</address>
+        <ul class="vtimes"><li><b>14h</b>Cérémonie du mariage</li><li><b>18h30</b>Virundhu (réception)</li></ul>
+        <a class="btn" href="https://www.google.com/maps/search/?api=1&query=Water%27s+Edge+Banquet+Hall+Ilot+Calebasses+Mauritius" target="_blank" rel="noopener">Voir sur la carte</a>
+      </div>
+    </div>
+    <img class="pano fade-y" src="media/panorama-allee.jpg" alt="Allée de bananiers et de lampes allumées menant au mandapam, peinte">
+  </section>
+
+  <div class="sep" aria-hidden="true"><img src="media/lotus-sep.png" alt=""></div>
+  <section class="end center" aria-label="Fin">
+    <div class="pad">
+      <p class="end-msg">Votre présence sera le plus beau des cadeaux pour célébrer ensemble cet heureux événement.</p>
+      <p class="end-sign">Avec les compliments de<br><span>la famille Rungasamy</span></p>
+      <button class="replay" id="replay" type="button">Revoir l'ouverture</button>
+    </div>
+    <img class="fade-y" src="media/fin-paons-ivoire.jpg" alt="Deux paons devant la porte de marbre blanc et or, peints à l’aquarelle">
+  </section>
+</main>
+<button type="button" class="music-btn" id="musicBtn" aria-label="Couper la musique" aria-pressed="false"><svg class="on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/><path d="M19 6a8.5 8.5 0 0 1 0 12"/></svg><svg class="off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M17 9l5 6M22 9l-5 6"/></svg></button>
+<script>
+{
+  /* ---- Infos du mariage : remplir ici quand elles sont confirmées ---- */
+  const EVENT = {
+    date: '2027-12-25T19:00:00+04:00',   // premier jour (heure de Maurice)
+    date2: '2027-12-26T00:00:00+04:00',  // second jour
+    venue: '',             // ex. 'Temple Sri Siva Soopramaniar'
+    address: '',           // ex. 'Port-Louis, Île Maurice'
+    program: [             // [heure, étape, détail]
+      ['', 'Accueil des invités', ''],
+      ['', 'Arrivée des mariés', ''],
+      ['', 'Cérémonie et échange des guirlandes', 'Maalai maatral'],
+      ['', 'Bénédiction', ''],
+      ['', 'Repas sur feuille de bananier', '']
+    ]
+  };
+  const MONTHS = ['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'];
+  const DAYS = ['dimanche','lundi','mardi','mercredi','jeudi','vendredi','samedi'];
+  const $ = id => document.getElementById(id);
+
+  // Date, calendar, countdown
+  if (EVENT.date) {
+    const d = new Date(EVENT.date);
+    const mu = new Date(d.getTime() + 4*3600e3); // Mauritius local (UTC+4)
+    const day = mu.getUTCDate(), m = mu.getUTCMonth(), y = mu.getUTCFullYear();
+    const cap = t => t.replace(/^./, c => c.toUpperCase());
+    let day2 = null, dow2 = null;
+    if (EVENT.date2) { const mu2 = new Date(new Date(EVENT.date2).getTime() + 4*3600e3); day2 = mu2.getUTCDate(); dow2 = mu2.getUTCDay(); }
+    $('t-when').textContent = cap(DAYS[mu.getUTCDay()]) + ' ' + day + (day2 ? ' & ' + DAYS[dow2] + ' ' + day2 : '') + ' ' + MONTHS[m];
+    $('heroDate').textContent = (day2 ? day + ' & ' + day2 + ' ' + MONTHS[m] : String(day).padStart(2,'0') + ' · ' + String(m+1).padStart(2,'0')) + ' ' + y;
+    $('calMonth').textContent = MONTHS[m]; $('calYear').textContent = y;
+    let h = ['L','M','M','J','V','S','D'].map(x => '<span class="dow">' + x + '</span>').join('');
+    const first = (new Date(Date.UTC(y, m, 1)).getUTCDay() + 6) % 7, len = new Date(Date.UTC(y, m+1, 0)).getUTCDate();
+    h += '<span></span>'.repeat(first);
+    for (let i = 1; i <= len; i++) h += '<span class="d' + (i === day || i === day2 ? ' wed' : '') + '">' + i + '</span>';
+    $('cal').innerHTML = h;
+    $('dateBlock').hidden = false; $('dateTbc').remove();
+    const tick = () => { const ms = Math.max(0, d - Date.now()); $('cd-d').textContent = Math.floor(ms/864e5); $('cd-h').textContent = Math.floor(ms/36e5)%24; $('cd-m').textContent = Math.floor(ms/6e4)%60; };
+    tick(); setInterval(tick, 30000);
+  }
+
+
+
+  // Opening: tap the seal → intro (0 to 12 s) → seamless loop of the fixed final shot
+  const hero = $('hero'), intro = $('intro'), loop = $('loop');
+  let swapRaf = 0, safety = 0;
+  const lock = () => document.documentElement.classList.add('locked');
+  const unlock = () => document.documentElement.classList.remove('locked');
+  function toLoop(){
+    cancelAnimationFrame(swapRaf);
+    if (hero.classList.contains('looping')) return;
+    loop.currentTime = 0;
+    const p = loop.play(); if (p && p.catch) p.catch(()=>{});
+    hero.classList.add('looping','reveal','open'); hero.classList.remove('playing');
+    intro.pause();
+  }
+  function watch(){
+    if (intro.duration && intro.currentTime >= intro.duration - 0.06) { toLoop(); return; }
+    swapRaf = requestAnimationFrame(watch);
+  }
+  let revealT = null;
+  // la musique appelle ceci pour caler l'apparition du texte sur la reprise du morceau
+  window.__syncReveal = ms => { clearTimeout(revealT); revealT = setTimeout(() => hero.classList.add('reveal'), ms); };
+  function open(){
+    hero.classList.add('playing');
+    loop.load && loop.readyState < 2 && loop.load();
+    const p = intro.play();
+    if (p && p.catch) p.catch(toLoop);
+    swapRaf = requestAnimationFrame(watch);
+    setTimeout(unlock, 2500);                  // guests can scroll while the film plays
+    clearTimeout(revealT); revealT = setTimeout(() => hero.classList.add('reveal'), 11300);
+    clearTimeout(safety); safety = setTimeout(toLoop, 14000);
+  }
+  intro.addEventListener('ended', toLoop);
+  $('openBtn').addEventListener('click', open);
+  document.querySelector('.scroll-cue').addEventListener('click', e => { e.preventDefault(); const t = $('suite'); window.scrollTo({top: t.getBoundingClientRect().top + window.scrollY, behavior: 'smooth'}); });
+  $('replay').addEventListener('click', () => {
+    cancelAnimationFrame(swapRaf); clearTimeout(safety);
+    loop.pause(); intro.pause(); intro.currentTime = 0;
+    hero.classList.add('reset'); hero.classList.remove('looping','reveal','open','playing'); void hero.offsetWidth; hero.classList.remove('reset');
+    window.scrollTo({top:0, behavior:'instant'}); lock();
+  });
+  lock(); if ('scrollRestoration' in history) history.scrollRestoration = 'manual'; window.scrollTo(0,0);
+  document.addEventListener('touchmove', e => { if (document.documentElement.classList.contains('locked')) e.preventDefault(); }, {passive:false});
+}
+
+/* Musique : thème « Butterfly » (Amaran), lancé au toucher du sceau, en boucle, avec bouton pour couper.
+   DROP = moment où le morceau repart après la courte pause (11,07 s) : le voile démarre 0,6 s avant pour que la première ligne arrive pile sur la reprise. */
+(()=>{
+  const SRC='media/butterfly2.mp3',VOL=.75,DROP=11.07,btn=document.getElementById('musicBtn');
+  let ctx=null,gain=null,started=false,muted=false,data=fetch(SRC).then(r=>r.arrayBuffer()).catch(()=>null);
+  function start(){
+    if(started)return;started=true;
+    try{if(navigator.audioSession)navigator.audioSession.type='playback';}catch(e){}
+    const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;
+    ctx=new AC();gain=ctx.createGain();gain.gain.value=0;gain.connect(ctx.destination);if(ctx.resume)ctx.resume();
+    btn.classList.add('show');
+    data.then(a=>a&&new Promise((res,rej)=>ctx.decodeAudioData(a.slice(0),res,rej))).then(b=>{
+      if(!b)return;const src=ctx.createBufferSource();src.buffer=b;src.loop=true;src.connect(gain);src.start();
+      if(window.__syncReveal)window.__syncReveal(Math.max(0,DROP*1000-600+(ctx.outputLatency||ctx.baseLatency||0)*1000));
+      if(!muted)gain.gain.setTargetAtTime(VOL,ctx.currentTime,.05);
+    }).catch(()=>{});
+  }
+  function setMuted(m){muted=m;btn.setAttribute('aria-pressed',m);btn.setAttribute('aria-label',m?'Remettre la musique':'Couper la musique');
+    if(gain)gain.gain.setTargetAtTime(m?0:VOL,ctx.currentTime,.25);}
+  btn.addEventListener('click',()=>setMuted(!muted));
+  document.getElementById('openBtn').addEventListener('click',start);
+  document.addEventListener('visibilitychange',()=>{if(!ctx)return;document.hidden?ctx.suspend():ctx.resume();});
+})();
+</script>
+</body>
+</html>
