@@ -257,6 +257,50 @@ html,body{background:#F3DF91}
 </main>
 <button type="button" class="music-btn" id="musicBtn" aria-label="Couper la musique" aria-pressed="false"><svg class="on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/><path d="M19 6a8.5 8.5 0 0 1 0 12"/></svg><svg class="off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M17 9l5 6M22 9l-5 6"/></svg></button>
 <script>
+/* Langue : anglais si le faire-part est ouvert à Maurice, français si en France ou sur un navigateur en français, anglais ailleurs. Forçable avec ?lang=fr ou ?lang=en */
+window.LANG = (() => {
+  const q = new URLSearchParams(location.search).get('lang');
+  if (q === 'fr' || q === 'en') return q;
+  let tz = ''; try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch(e) {}
+  if (tz === 'Indian/Mauritius') return 'en';
+  if (tz === 'Europe/Paris') return 'fr';
+  const langs = navigator.languages || [navigator.language || ''];
+  return langs.some(l => /^fr/i.test(l)) ? 'fr' : 'en';
+})();
+if (LANG === 'en') {
+  document.documentElement.lang = 'en';
+  document.title = 'David & Krishini · Wedding';
+  const T = (sel, html, attr) => document.querySelectorAll(sel).forEach(el => attr ? el.setAttribute(attr, html) : (el.innerHTML = html));
+  T('#openBtn', 'Open the invitation', 'aria-label');
+  T('.seal-label', 'Open here');
+  T('#intro', 'Painted animation: two peacocks fan their tails before a white and gold marble gate, then the camera moves down an alley of banana trees where brass lamps light up', 'aria-label');
+  T('.hcard .verse', '“What therefore God hath joined together, let not man put asunder.”<span>Mark 10:9</span>');
+  const leads = document.querySelectorAll('.hcard .lead');
+  leads[0].textContent = 'By the grace and blessings of God,';
+  leads[1].textContent = 'You are warmly invited to celebrate the blessed wedding of';
+  const pars = document.querySelectorAll('.hcard .who-par');
+  pars[0].textContent = 'Daughter of Mr. Sangaren and Mrs. Danila Rungasamy';
+  pars[1].textContent = 'Son of Mr. Bernard and Mrs. Patricia Rollier';
+  T('#heroPlace', 'Mauritius');
+  T('.when .eyebrow', 'The big days');
+  const cd = document.querySelectorAll('.cd span'); cd[0].textContent = 'days'; cd[1].textContent = 'hours'; cd[2].textContent = 'min';
+  T('.where .eyebrow', 'Where to find us');
+  T('#t-where', 'The venues');
+  const vd = document.querySelectorAll('.vdate'); vd[0].textContent = 'Saturday 25 December'; vd[1].textContent = 'Sunday 26 December';
+  const vt = document.querySelectorAll('.vtimes');
+  vt[0].innerHTML = '<li><b>7 pm</b>Dinner will be served on that occasion</li>';
+  vt[1].innerHTML = '<li><b>2 pm</b>Wedding ceremony</li><li><b>6.30 pm</b>Virundhu (reception)</li>';
+  T('.where .btn', 'View on the map');
+  T('.where .pano', 'Painted alley of banana trees and lit lamps leading to the mandapam', 'alt');
+  T('.end', 'End', 'aria-label');
+  T('.end-msg', 'Your presence will be the greatest gift as we celebrate this joyous occasion together.');
+  T('.end-sign', 'With best compliments from<br><span>The Rungasamy Family</span>');
+  T('#replay', 'Replay the opening');
+  T('.end img', 'Two peacocks before a white and gold marble gate, painted in watercolour', 'alt');
+  T('#musicBtn', 'Mute the music', 'aria-label');
+}
+</script>
+<script>
 {
   /* ---- Infos du mariage : remplir ici quand elles sont confirmées ---- */
   const EVENT = {
@@ -272,8 +316,9 @@ html,body{background:#F3DF91}
       ['', 'Repas sur feuille de bananier', '']
     ]
   };
-  const MONTHS = ['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'];
-  const DAYS = ['dimanche','lundi','mardi','mercredi','jeudi','vendredi','samedi'];
+  const EN = window.LANG === 'en';
+  const MONTHS = EN ? ['January','February','March','April','May','June','July','August','September','October','November','December'] : ['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'];
+  const DAYS = EN ? ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'] : ['dimanche','lundi','mardi','mercredi','jeudi','vendredi','samedi'];
   const $ = id => document.getElementById(id);
 
   // Date, calendar, countdown
@@ -287,7 +332,7 @@ html,body{background:#F3DF91}
     $('t-when').textContent = cap(DAYS[mu.getUTCDay()]) + ' ' + day + (day2 ? ' & ' + DAYS[dow2] + ' ' + day2 : '') + ' ' + MONTHS[m];
     $('heroDate').textContent = (day2 ? day + ' & ' + day2 + ' ' + MONTHS[m] : String(day).padStart(2,'0') + ' · ' + String(m+1).padStart(2,'0')) + ' ' + y;
     $('calMonth').textContent = MONTHS[m]; $('calYear').textContent = y;
-    let h = ['L','M','M','J','V','S','D'].map(x => '<span class="dow">' + x + '</span>').join('');
+    let h = (EN ? ['M','T','W','T','F','S','S'] : ['L','M','M','J','V','S','D']).map(x => '<span class="dow">' + x + '</span>').join('');
     const first = (new Date(Date.UTC(y, m, 1)).getUTCDay() + 6) % 7, len = new Date(Date.UTC(y, m+1, 0)).getUTCDate();
     h += '<span></span>'.repeat(first);
     for (let i = 1; i <= len; i++) h += '<span class="d' + (i === day || i === day2 ? ' wed' : '') + '">' + i + '</span>';
@@ -359,7 +404,7 @@ html,body{background:#F3DF91}
       if(!muted)gain.gain.setTargetAtTime(VOL,ctx.currentTime,.05);
     }).catch(()=>{});
   }
-  function setMuted(m){muted=m;btn.setAttribute('aria-pressed',m);btn.setAttribute('aria-label',m?'Remettre la musique':'Couper la musique');
+  function setMuted(m){muted=m;btn.setAttribute('aria-pressed',m);btn.setAttribute('aria-label',window.LANG==='en'?(m?'Unmute the music':'Mute the music'):(m?'Remettre la musique':'Couper la musique'));
     if(gain)gain.gain.setTargetAtTime(m?0:VOL,ctx.currentTime,.25);}
   btn.addEventListener('click',()=>setMuted(!muted));
   document.getElementById('openBtn').addEventListener('click',start);
