@@ -188,11 +188,11 @@ form .btn{justify-self:center;margin-top:.4rem}
 .dc-fam,.dc-shades{display:flex;justify-content:center;gap:16px}
 .dc-pal .dc-fam button{width:46px;height:46px}
 .dc-shades{gap:8px;margin-top:.9rem;min-height:78px}
-.dc-pal .dc-shades button{width:76px;height:76px;border-radius:12px;display:none;background:rgba(252,241,194,.7);box-shadow:0 0 0 1px var(--gold-soft);overflow:hidden;align-items:flex-end;justify-content:center;padding:4px 0 2px}
-.dc-pal .dc-shades button.on{box-shadow:0 0 0 2px var(--kumkum)}
+.dc-shades button{width:76px;height:76px;border-radius:12px;display:none;background:rgba(252,241,194,.7);box-shadow:0 0 0 1px var(--gold-soft);overflow:hidden;align-items:flex-end;justify-content:center;padding:4px 0 2px}
+.dc-shades button.on{box-shadow:0 0 0 2px var(--kumkum)}
 .dc-shades .dc-looks{width:48px;margin:0;pointer-events:none}
 .dress.wf2 .dc-shades .dc-looks{width:64px}
-.dc-pal .dc-shades button.vis{display:flex}
+.dc-shades button.vis{display:flex}
 .dc-pal button{width:34px;height:34px;border-radius:50%;border:0;padding:0;cursor:pointer;background:var(--c);box-shadow:inset 0 -5px 10px rgba(0,0,0,.14),0 0 0 3px var(--paper),0 0 0 4px var(--gold-soft)}
 .dc-pal button.on{box-shadow:inset 0 -5px 10px rgba(0,0,0,.14),0 0 0 3px var(--paper),0 0 0 5px var(--kumkum)}
 /* Essayage compact : sélecteurs, mannequins, couleurs et variantes tiennent dans un écran de téléphone */
@@ -208,10 +208,30 @@ form .btn{justify-self:center;margin-top:.4rem}
 .dc-pal .dc-fam button{width:36px;height:36px}
 .dc-fam{gap:14px}
 .dc-shades{margin-top:.55rem;min-height:62px;gap:7px}
-.dc-pal .dc-shades button{width:62px;height:62px;border-radius:10px;padding:3px 0 1px}
+.dc-shades button{width:62px;height:62px;border-radius:10px;padding:3px 0 1px}
 .dc-shades .dc-looks{width:38px;max-width:none}
 .dress.wf2 .dc-shades .dc-looks{width:52px;max-width:none}
 
+
+/* Vignettes de variantes posées sur les pieds des mannequins, fond verre dépoli */
+.dc-wrap .dc-shades{position:absolute;z-index:3;left:50%;bottom:2.35rem;transform:translateX(-50%);margin:0;padding:5px;min-height:0;border-radius:14px;background:rgba(252,241,194,.28);-webkit-backdrop-filter:blur(10px) saturate(1.2);backdrop-filter:blur(10px) saturate(1.2);box-shadow:0 4px 14px rgba(58,36,24,.12)}
+.dc-wrap .dc-shades button{background:rgba(255,255,255,.22);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);box-shadow:0 0 0 1px rgba(201,143,150,.55)}
+.dc-wrap .dc-shades button.on{box-shadow:0 0 0 2px var(--kumkum)}
+/* Œil : plein écran avec toutes les nuances */
+.dc-eye{position:absolute;z-index:4;top:2px;right:6px;width:40px;height:40px;border-radius:50%;border:1px solid var(--gold-soft);background:rgba(252,241,194,.92);color:var(--kumkum);cursor:pointer;display:grid;place-items:center;padding:0;box-shadow:0 2px 8px rgba(58,36,24,.15)}
+.dc-eye svg{width:22px;height:22px}
+.dc-full{position:fixed;inset:0;z-index:60;background:radial-gradient(120% 60% at 50% 30%,#FCF1C2 0%,#F8E9A8 55%,#F3DF91 100%);display:flex;flex-direction:column;justify-content:center}
+.dc-full[hidden]{display:none}
+.dc-frail{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;width:100%}
+.dc-frail::-webkit-scrollbar{display:none}
+.dc-frail .dc-card{flex:0 0 100%}
+.dc-frail .dc-looks{max-width:min(440px,calc(74vh / 1.56));max-width:min(440px,calc(74svh / 1.56))}
+.dress.wf2 .dc-frail .dc-looks{max-width:min(92%,calc(74vh / 1.23));max-width:min(92%,calc(74svh / 1.23))}
+.dc-frail .dc-name{font-size:2.2rem;margin-top:.4rem}
+.dc-full .dc-arr{top:50%}
+.dc-close{position:absolute;z-index:3;top:max(12px,env(safe-area-inset-top));right:12px;width:44px;height:44px;border-radius:50%;border:1px solid var(--gold-soft);background:rgba(252,241,194,.92);color:var(--kumkum);font-size:1.8rem;line-height:1;cursor:pointer;padding:0 0 3px}
+.dc-fcount{position:absolute;left:0;right:0;bottom:max(14px,env(safe-area-inset-bottom));margin:0;font-family:var(--f-display);font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-soft)}
+body.dc-lock{overflow:hidden}
 /* Footer */
 .end .names{font-size:3rem}
 .end img{width:100%;margin-top:1rem}
@@ -318,12 +338,20 @@ html,body{background:#F3DF91}
       <div><span class="who" id="dcWhoF">Elle</span><div class="dc-switch" role="group" aria-labelledby="dcWhoF"><button type="button" id="dcF1" aria-pressed="true">Saree</button><button type="button" id="dcF2" aria-pressed="false">Lehenga</button></div></div>
       <div><span class="who" id="dcWhoH">Lui</span><div class="dc-switch" role="group" aria-labelledby="dcWhoH"><button type="button" id="dcH1" aria-pressed="true">Kurta</button><button type="button" id="dcH2" aria-pressed="false">Costume</button></div></div>
     </div>
-    <div class="dc-wrap">
+    <div class="dc-wrap" id="dcWrap">
+      <button type="button" class="dc-eye" id="dcEye" aria-label="Voir en plein écran"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button>
       <button type="button" class="dc-arr prev" id="dcPrev" aria-label="Couleur précédente">‹</button>
       <div class="dc-rail" id="dcRail"></div>
       <button type="button" class="dc-arr next" id="dcNext" aria-label="Couleur suivante">›</button>
     </div>
     <div class="dc-pal" id="dcPal"></div>
+    <div class="dc-full" id="dcFull" role="dialog" aria-modal="true" aria-label="Toutes les couleurs" hidden>
+      <button type="button" class="dc-close" id="dcClose" aria-label="Fermer">×</button>
+      <div class="dc-frail" id="dcFRail"></div>
+      <button type="button" class="dc-arr prev" id="dcFPrev" aria-label="Couleur précédente">‹</button>
+      <button type="button" class="dc-arr next" id="dcFNext" aria-label="Couleur suivante">›</button>
+      <p class="dc-fcount" id="dcFCount"></p>
+    </div>
   </section>
 
   <div class="sep" aria-hidden="true"><img src="media/lotus-sep.png" alt=""></div>
@@ -504,7 +532,7 @@ if (LANG === 'en') {
   const cards = [], btns = [], fams = [], pick = [0, 4, 8];
   const fam = document.createElement('div'); fam.className = 'dc-fam';
   const shades = document.createElement('div'); shades.className = 'dc-shades';
-  pal.append(fam, shades);
+  pal.append(fam); document.getElementById('dcWrap').appendChild(shades);
   const looks = (alt) => '<div class="dc-looks"><figure class="dc-look f f1"><img src="media/femme.webp" width="476" height="1533" loading="lazy" alt="' + (alt ? (EN ? 'Woman in a saree' : 'Femme en saree') : '') + '"><span class="tint"></span></figure><figure class="dc-look f f2"><img src="media/femme2.webp" width="899" height="1532" loading="lazy" alt="' + (alt ? (EN ? 'Woman in a lehenga' : 'Femme en lehenga') : '') + '"><span class="tint"></span></figure><figure class="dc-look h h1"><img src="media/homme.webp" width="512" height="1536" loading="lazy" alt="' + (alt ? (EN ? 'Man in a kurta' : 'Homme en kurta') : '') + '"><span class="tint"></span></figure><figure class="dc-look h h2"><img src="media/homme2.webp" width="517" height="1536" loading="lazy" alt="' + (alt ? (EN ? 'Man in a bandhgala suit' : 'Homme en costume bandhgala') : '') + '"><span class="tint"></span></figure></div>';
   [0, 4, 8].forEach((k, f) => {
     const d = document.createElement('div'); d.className = 'dc-card'; d.style.setProperty('--c', COLS[k][1]);
@@ -530,6 +558,18 @@ if (LANG === 'en') {
   P.onclick = () => go(cur - 1); N.onclick = () => go(cur + 1);
   rail.addEventListener('scroll', () => { const f = Math.round(rail.scrollLeft / rail.clientWidth); if (f !== cur) upd(f); }, { passive: true });
   upd(0);
+  /* Plein écran : parcourir les 12 nuances */
+  const full = document.getElementById('dcFull'), frail = document.getElementById('dcFRail'), FP = document.getElementById('dcFPrev'), FN = document.getElementById('dcFNext'), fcount = document.getElementById('dcFCount');
+  const fcards = COLS.map(([name, c]) => { const d = document.createElement('div'); d.className = 'dc-card'; d.style.setProperty('--c', c); d.innerHTML = looks(true) + '<p class="dc-name">' + name + '</p>'; frail.appendChild(d); return d; });
+  let fcur = 0;
+  const fgo = i => { i = Math.max(0, Math.min(fcards.length - 1, i)); frail.scrollTo({ left: i * frail.clientWidth, behavior: 'smooth' }); };
+  const fupd = i => { fcur = i; FP.disabled = i === 0; FN.disabled = i === fcards.length - 1; fcount.textContent = (i + 1) + ' / ' + fcards.length; };
+  frail.addEventListener('scroll', () => { const i = Math.round(frail.scrollLeft / frail.clientWidth); if (i !== fcur) fupd(i); }, { passive: true });
+  FP.onclick = () => fgo(fcur - 1); FN.onclick = () => fgo(fcur + 1);
+  const openFull = () => { full.hidden = false; document.body.classList.add('dc-lock'); const i = pick[cur]; frail.scrollLeft = i * frail.clientWidth; fupd(i); document.getElementById('dcClose').focus(); };
+  const closeFull = () => { full.hidden = true; document.body.classList.remove('dc-lock'); const f = Math.floor(fcur / 4); setShade(fcur); go(f); document.getElementById('dcEye').focus(); };
+  document.getElementById('dcEye').onclick = openFull; document.getElementById('dcClose').onclick = closeFull;
+  document.addEventListener('keydown', e => { if (full.hidden) return; if (e.key === 'Escape') closeFull(); if (e.key === 'ArrowLeft') fgo(fcur - 1); if (e.key === 'ArrowRight') fgo(fcur + 1); });
   const sec = document.querySelector('.dress');
   const sw = (b1, b2, cls) => { const set = two => { sec.classList.toggle(cls, two); b1.setAttribute('aria-pressed', !two); b2.setAttribute('aria-pressed', two); }; b1.onclick = () => set(false); b2.onclick = () => set(true); };
   const F1 = document.getElementById('dcF1'), F2 = document.getElementById('dcF2'), H1 = document.getElementById('dcH1'), H2 = document.getElementById('dcH2');
@@ -540,6 +580,8 @@ if (LANG === 'en') {
     document.getElementById('dcLede').textContent = 'For the wedding ceremony on Sunday 26 December, here is a little inspiration if you would like to match our colours. Above all, come as you feel comfortable!';
     document.querySelector('.dress .eyebrow').textContent = 'Outfits · Sunday 26 December';
     P.setAttribute('aria-label', 'Previous colour'); N.setAttribute('aria-label', 'Next colour');
+    FP.setAttribute('aria-label', 'Previous colour'); FN.setAttribute('aria-label', 'Next colour');
+    document.getElementById('dcEye').setAttribute('aria-label', 'View full screen'); document.getElementById('dcClose').setAttribute('aria-label', 'Close'); full.setAttribute('aria-label', 'All colours');
   }
 }
 </script>
