@@ -249,6 +249,13 @@ body.dc-lock{overflow:hidden}
 .dc-slot.sf,.dc-slot.sh{justify-content:flex-start}
 .dc-looks .dc-look.f1{margin-left:calc(var(--H) / 1.06 / 1532 * 223)!important}
 .dc-looks .dc-look.h1{margin-left:calc(var(--H) / 1536 * 4.5)!important}
+/* Vignettes en petites arches : liseré or, verre dépoli, bandeau de la nuance, sélection soulevée */
+.dc-wrap .dc-shades{gap:9px!important;bottom:2.5rem}
+.dc-wrap .dc-shades button{position:relative;width:56px;height:76px;padding:6px 0 9px;border-radius:999px 999px 10px 10px;background:linear-gradient(180deg,rgba(255,250,232,.55),rgba(252,241,194,.25));-webkit-backdrop-filter:blur(12px) saturate(1.25);backdrop-filter:blur(12px) saturate(1.25);border:1px solid rgba(176,138,62,.75);box-shadow:inset 0 0 0 2px rgba(255,250,232,.55),0 6px 14px rgba(58,36,24,.16);transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease;overflow:hidden}
+.dc-wrap .dc-shades button::after{content:"";position:absolute;left:0;right:0;bottom:0;height:6px;background:var(--c)}
+.dc-wrap .dc-shades button.on{transform:translateY(-5px) scale(1.06);border-color:#B08A3E;box-shadow:inset 0 0 0 2px rgba(255,250,232,.7),0 0 0 2px rgba(201,162,74,.9),0 10px 20px rgba(58,36,24,.22)}
+.dc-wrap .dc-shades button:focus-visible{outline:2px solid var(--kumkum);outline-offset:3px}
+.dc-shades .dc-looks{--H:58px!important;gap:2px!important}
 /* Footer */
 .end .names{font-size:3rem}
 .end img{width:100%;margin-top:1rem}
