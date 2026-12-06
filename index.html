@@ -232,6 +232,19 @@ form .btn{justify-self:center;margin-top:.4rem}
 .dc-fhint{position:absolute;left:16px;right:70px;top:max(22px,calc(env(safe-area-inset-top) + 10px));margin:0;font-size:.78rem;color:var(--tx,#fff);opacity:.8;text-align:left;pointer-events:none;transition:opacity 1s ease}
 .dc-fhint.hide{opacity:0}
 body.dc-lock{overflow:hidden}
+
+/* Emplacements fixes : la dame et le monsieur gardent la même taille et le même écart quelle que soit la tenue */
+.dc-looks{--H:min(52vh,calc((min(100vw,480px) - 64px) / .9));--H:min(52svh,calc((min(100vw,480px) - 64px) / .9));max-width:none!important;width:auto!important;gap:12px!important;justify-content:center}
+.dc-slot{display:flex;align-items:flex-end}
+.dc-slot.sf{width:calc(var(--H) / 1.06 * .5868);justify-content:flex-end}
+.dc-slot.sh{width:calc(var(--H) * .3366);justify-content:flex-start}
+.dc-looks .dc-look{width:auto!important;margin:0!important;flex:none}
+.dc-looks .dc-look img{width:auto;height:var(--H)}
+.dc-looks .dc-look.f img{height:calc(var(--H) / 1.06)}
+.dc-shades .dc-looks{--H:54px;gap:3px!important;width:auto!important}
+/* Œil à droite des 3 bulles */
+.dc-pal .dc-fam .dc-eye{position:static;width:36px;height:36px;margin-left:4px;background:rgba(252,241,194,.92);border:1px solid var(--gold-soft);box-shadow:0 2px 6px rgba(58,36,24,.12);color:var(--kumkum);display:grid;place-items:center}
+.dc-pal .dc-fam .dc-eye svg{width:20px;height:20px}
 /* Footer */
 .end .names{font-size:3rem}
 .end img{width:100%;margin-top:1rem}
@@ -534,7 +547,7 @@ if (LANG === 'en') {
   const fam = document.createElement('div'); fam.className = 'dc-fam';
   const shades = document.createElement('div'); shades.className = 'dc-shades';
   pal.append(fam); document.getElementById('dcWrap').appendChild(shades);
-  const looks = (alt) => '<div class="dc-looks"><figure class="dc-look f f1"><img src="media/femme.webp" width="476" height="1533" loading="lazy" alt="' + (alt ? (EN ? 'Woman in a saree' : 'Femme en saree') : '') + '"><span class="tint"></span></figure><figure class="dc-look f f2"><img src="media/femme2.webp" width="899" height="1532" loading="lazy" alt="' + (alt ? (EN ? 'Woman in a lehenga' : 'Femme en lehenga') : '') + '"><span class="tint"></span></figure><figure class="dc-look h h1"><img src="media/homme.webp" width="512" height="1536" loading="lazy" alt="' + (alt ? (EN ? 'Man in a kurta' : 'Homme en kurta') : '') + '"><span class="tint"></span></figure><figure class="dc-look h h2"><img src="media/homme2.webp" width="517" height="1536" loading="lazy" alt="' + (alt ? (EN ? 'Man in a bandhgala suit' : 'Homme en costume bandhgala') : '') + '"><span class="tint"></span></figure></div>';
+  const looks = (alt) => '<div class="dc-looks"><div class="dc-slot sf"><figure class="dc-look f f1"><img src="media/femme.webp" width="476" height="1533" loading="lazy" alt="' + (alt ? (EN ? 'Woman in a saree' : 'Femme en saree') : '') + '"><span class="tint"></span></figure><figure class="dc-look f f2"><img src="media/femme2.webp" width="899" height="1532" loading="lazy" alt="' + (alt ? (EN ? 'Woman in a lehenga' : 'Femme en lehenga') : '') + '"><span class="tint"></span></figure></div><div class="dc-slot sh"><figure class="dc-look h h1"><img src="media/homme.webp" width="512" height="1536" loading="lazy" alt="' + (alt ? (EN ? 'Man in a kurta' : 'Homme en kurta') : '') + '"><span class="tint"></span></figure><figure class="dc-look h h2"><img src="media/homme2.webp" width="517" height="1536" loading="lazy" alt="' + (alt ? (EN ? 'Man in a bandhgala suit' : 'Homme en costume bandhgala') : '') + '"><span class="tint"></span></figure></div></div>';
   [0, 4, 8].forEach((k, f) => {
     const d = document.createElement('div'); d.className = 'dc-card'; d.style.setProperty('--c', COLS[k][1]);
     d.innerHTML = looks(true) + '<p class="dc-name">' + COLS[k][0] + '</p>';
@@ -542,6 +555,7 @@ if (LANG === 'en') {
     const b = document.createElement('button'); b.type = 'button'; b.style.setProperty('--c', COLS[k][1]); b.setAttribute('aria-label', COLS[k][0]);
     b.onclick = () => go(f); fam.appendChild(b); fams.push(b);
   });
+  fam.appendChild(document.getElementById('dcEye'));
   COLS.forEach(([name, c], i) => {
     const b = document.createElement('button'); b.type = 'button'; b.style.setProperty('--c', c); b.setAttribute('aria-label', name);
     b.innerHTML = looks(false);
