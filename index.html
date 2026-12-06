@@ -184,7 +184,12 @@ form .btn{justify-self:center;margin-top:.4rem}
 .dc-arr{position:absolute;top:42%;transform:translateY(-50%);z-index:2;width:44px;height:44px;border-radius:50%;border:1px solid var(--gold-soft);background:rgba(252,241,194,.92);color:var(--kumkum);font-size:1.9rem;line-height:1;cursor:pointer;padding:0 0 4px;box-shadow:0 2px 8px rgba(58,36,24,.15)}
 .dc-arr.prev{left:6px}.dc-arr.next{right:6px}
 .dc-arr:disabled{opacity:.3;cursor:default}
-.dc-pal{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 12px;max-width:190px;margin-inline:auto;margin:1rem auto 0;padding:0;list-style:none}
+.dc-pal{margin:1rem auto 0;padding:0}
+.dc-fam,.dc-shades{display:flex;justify-content:center;gap:16px}
+.dc-pal .dc-fam button{width:46px;height:46px}
+.dc-shades{gap:10px;margin-top:.8rem;min-height:30px}
+.dc-pal .dc-shades button{width:26px;height:26px;display:none}
+.dc-pal .dc-shades button.vis{display:block}
 .dc-pal button{width:34px;height:34px;border-radius:50%;border:0;padding:0;cursor:pointer;background:var(--c);box-shadow:inset 0 -5px 10px rgba(0,0,0,.14),0 0 0 3px var(--paper),0 0 0 4px var(--gold-soft)}
 .dc-pal button.on{box-shadow:inset 0 -5px 10px rgba(0,0,0,.14),0 0 0 3px var(--paper),0 0 0 5px var(--kumkum)}
 
@@ -476,18 +481,22 @@ if (LANG === 'en') {
                   : [['Berry', '#7E1E40'], ['Berry vin', '#5E1530'], ['Framboise', '#8E2342'], ['Berry rosé', '#9A3456'], ['Blush pink', '#F6B8BC'], ['Blush clair', '#F9CDCF'], ['Blush pêche', '#F5BDB1'], ['Vieux rose', '#E2A1A6'], ['Vert olive', '#6E6F30'], ['Olive sauge', '#8B8E52'], ['Olive doré', '#7D7A35'], ['Olive foncé', '#4E5124']];
   const rail = document.getElementById('dcRail'), pal = document.getElementById('dcPal');
   const P = document.getElementById('dcPrev'), N = document.getElementById('dcNext');
-  const cards = [], btns = [];
+  const cards = [], btns = [], fams = [];
+  const fam = document.createElement('div'); fam.className = 'dc-fam';
+  const shades = document.createElement('div'); shades.className = 'dc-shades';
+  pal.append(fam, shades);
+  [0, 4, 8].forEach(k => { const b = document.createElement('button'); b.type = 'button'; b.style.setProperty('--c', COLS[k][1]); b.setAttribute('aria-label', COLS[k][0]); b.onclick = () => go(k); fam.appendChild(b); fams.push(b); });
   COLS.forEach(([name, c], i) => {
     const d = document.createElement('div'); d.className = 'dc-card'; d.style.setProperty('--c', c);
     const L = (n) => name.toLowerCase();
     d.innerHTML = '<div class="dc-looks"><figure class="dc-look f f1"><img src="media/femme.webp" width="476" height="1533" loading="lazy" alt="' + (EN ? 'Woman in a saree, ' : 'Femme en saree, ') + L() + '"><span class="tint"></span></figure><figure class="dc-look f f2"><img src="media/femme2.webp" width="899" height="1532" loading="lazy" alt="' + (EN ? 'Woman in a lehenga, ' : 'Femme en lehenga, ') + L() + '"><span class="tint"></span></figure><figure class="dc-look h h1"><img src="media/homme.webp" width="512" height="1536" loading="lazy" alt="' + (EN ? 'Man in a kurta, ' : 'Homme en kurta, ') + L() + '"><span class="tint"></span></figure><figure class="dc-look h h2"><img src="media/homme2.webp" width="517" height="1536" loading="lazy" alt="' + (EN ? 'Man in a bandhgala suit, ' : 'Homme en costume bandhgala, ') + L() + '"><span class="tint"></span></figure></div><p class="dc-name">' + name + '</p>';
     rail.appendChild(d); cards.push(d);
     const b = document.createElement('button'); b.type = 'button'; b.style.setProperty('--c', c); b.setAttribute('aria-label', name);
-    b.onclick = () => go(i); pal.appendChild(b); btns.push(b);
+    b.onclick = () => go(i); shades.appendChild(b); btns.push(b);
   });
   let cur = 0;
   function go(i) { i = Math.max(0, Math.min(cards.length - 1, i)); rail.scrollTo({ left: cards[i].offsetLeft - rail.offsetLeft, behavior: 'smooth' }); }
-  function upd(i) { cur = i; P.disabled = i === 0; N.disabled = i === cards.length - 1; btns.forEach((b, j) => b.classList.toggle('on', j === i)); }
+  function upd(i) { cur = i; P.disabled = i === 0; N.disabled = i === cards.length - 1; const f = Math.floor(i / 4); fams.forEach((b, j) => b.classList.toggle('on', j === f)); btns.forEach((b, j) => { b.classList.toggle('on', j === i); b.classList.toggle('vis', Math.floor(j / 4) === f); }); }
   P.onclick = () => go(cur - 1); N.onclick = () => go(cur + 1);
   rail.addEventListener('scroll', () => { const i = Math.round(rail.scrollLeft / rail.clientWidth); if (i !== cur) upd(i); }, { passive: true });
   upd(0);
