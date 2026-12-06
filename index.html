@@ -220,17 +220,17 @@ form .btn{justify-self:center;margin-top:.4rem}
 /* Œil : plein écran avec toutes les nuances */
 .dc-eye{position:absolute;z-index:4;top:2px;right:6px;width:40px;height:40px;border-radius:50%;border:1px solid var(--gold-soft);background:rgba(252,241,194,.92);color:var(--kumkum);cursor:pointer;display:grid;place-items:center;padding:0;box-shadow:0 2px 8px rgba(58,36,24,.15)}
 .dc-eye svg{width:22px;height:22px}
-.dc-full{position:fixed;inset:0;z-index:60;background:radial-gradient(120% 60% at 50% 30%,#FCF1C2 0%,#F8E9A8 55%,#F3DF91 100%);display:flex;flex-direction:column;justify-content:center}
+.dc-full{position:fixed;inset:0;z-index:60;background:#000}
 .dc-full[hidden]{display:none}
-.dc-frail{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;width:100%}
+.dc-frail{position:absolute;inset:0;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
 .dc-frail::-webkit-scrollbar{display:none}
-.dc-frail .dc-card{flex:0 0 100%}
-.dc-frail .dc-looks{max-width:min(440px,calc(74vh / 1.56));max-width:min(440px,calc(74svh / 1.56))}
-.dress.wf2 .dc-frail .dc-looks{max-width:min(92%,calc(74vh / 1.23));max-width:min(92%,calc(74svh / 1.23))}
-.dc-frail .dc-name{font-size:2.2rem;margin-top:.4rem}
-.dc-full .dc-arr{top:50%}
-.dc-close{position:absolute;z-index:3;top:max(12px,env(safe-area-inset-top));right:12px;width:44px;height:44px;border-radius:50%;border:1px solid var(--gold-soft);background:rgba(252,241,194,.92);color:var(--kumkum);font-size:1.8rem;line-height:1;cursor:pointer;padding:0 0 3px}
-.dc-fcount{position:absolute;left:0;right:0;bottom:max(14px,env(safe-area-inset-bottom));margin:0;font-family:var(--f-display);font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-soft)}
+.dc-swatch{flex:0 0 100%;height:100%;scroll-snap-align:center;background:var(--c)}
+.dc-full .dc-arr{top:auto;bottom:max(18px,env(safe-area-inset-bottom));transform:none;background:rgba(255,255,255,.18);border-color:rgba(255,255,255,.4);color:var(--tx,#fff);box-shadow:none}
+.dc-full .dc-arr:disabled{opacity:.25}
+.dc-close{position:absolute;z-index:3;top:max(12px,env(safe-area-inset-top));right:12px;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.4);background:rgba(255,255,255,.18);color:var(--tx,#fff);font-size:1.8rem;line-height:1;cursor:pointer;padding:0 0 3px}
+.dc-fcount{position:absolute;left:60px;right:60px;bottom:max(26px,calc(env(safe-area-inset-bottom) + 8px));margin:0;text-align:center;font-family:var(--f-display);font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--tx,#fff);opacity:.85;pointer-events:none}
+.dc-fhint{position:absolute;left:16px;right:70px;top:max(22px,calc(env(safe-area-inset-top) + 10px));margin:0;font-size:.78rem;color:var(--tx,#fff);opacity:.8;text-align:left;pointer-events:none;transition:opacity 1s ease}
+.dc-fhint.hide{opacity:0}
 body.dc-lock{overflow:hidden}
 /* Footer */
 .end .names{font-size:3rem}
@@ -339,7 +339,7 @@ html,body{background:#F3DF91}
       <div><span class="who" id="dcWhoH">Lui</span><div class="dc-switch" role="group" aria-labelledby="dcWhoH"><button type="button" id="dcH1" aria-pressed="true">Kurta</button><button type="button" id="dcH2" aria-pressed="false">Costume</button></div></div>
     </div>
     <div class="dc-wrap" id="dcWrap">
-      <button type="button" class="dc-eye" id="dcEye" aria-label="Voir en plein écran"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button>
+      <button type="button" class="dc-eye" id="dcEye" aria-label="Remplir l’écran avec la couleur"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button>
       <button type="button" class="dc-arr prev" id="dcPrev" aria-label="Couleur précédente">‹</button>
       <div class="dc-rail" id="dcRail"></div>
       <button type="button" class="dc-arr next" id="dcNext" aria-label="Couleur suivante">›</button>
@@ -351,6 +351,7 @@ html,body{background:#F3DF91}
       <button type="button" class="dc-arr prev" id="dcFPrev" aria-label="Couleur précédente">‹</button>
       <button type="button" class="dc-arr next" id="dcFNext" aria-label="Couleur suivante">›</button>
       <p class="dc-fcount" id="dcFCount"></p>
+      <p class="dc-fhint" id="dcFHint">Posez le téléphone contre votre tenue pour comparer</p>
     </div>
   </section>
 
@@ -558,16 +559,28 @@ if (LANG === 'en') {
   P.onclick = () => go(cur - 1); N.onclick = () => go(cur + 1);
   rail.addEventListener('scroll', () => { const f = Math.round(rail.scrollLeft / rail.clientWidth); if (f !== cur) upd(f); }, { passive: true });
   upd(0);
-  /* Plein écran : parcourir les 12 nuances */
-  const full = document.getElementById('dcFull'), frail = document.getElementById('dcFRail'), FP = document.getElementById('dcFPrev'), FN = document.getElementById('dcFNext'), fcount = document.getElementById('dcFCount');
-  const fcards = COLS.map(([name, c]) => { const d = document.createElement('div'); d.className = 'dc-card'; d.style.setProperty('--c', c); d.innerHTML = looks(true) + '<p class="dc-name">' + name + '</p>'; frail.appendChild(d); return d; });
-  let fcur = 0;
+  /* Œil : l'écran entier prend la couleur unie, pour poser le téléphone contre sa tenue ; on parcourt les 12 nuances */
+  const full = document.getElementById('dcFull'), frail = document.getElementById('dcFRail'), FP = document.getElementById('dcFPrev'), FN = document.getElementById('dcFNext'), fcount = document.getElementById('dcFCount'), fhint = document.getElementById('dcFHint');
+  const light = c => { const n = parseInt(c.slice(1), 16), r = n >> 16, g = n >> 8 & 255, b = n & 255; return (0.299 * r + 0.587 * g + 0.114 * b) > 160; };
+  const fcards = COLS.map(([name, c]) => { const d = document.createElement('div'); d.className = 'dc-swatch'; d.style.setProperty('--c', c); d.setAttribute('role', 'img'); d.setAttribute('aria-label', name); frail.appendChild(d); return d; });
+  let fcur = 0, hintT;
   const fgo = i => { i = Math.max(0, Math.min(fcards.length - 1, i)); frail.scrollTo({ left: i * frail.clientWidth, behavior: 'smooth' }); };
-  const fupd = i => { fcur = i; FP.disabled = i === 0; FN.disabled = i === fcards.length - 1; fcount.textContent = (i + 1) + ' / ' + fcards.length; };
+  const fupd = i => { fcur = i; FP.disabled = i === 0; FN.disabled = i === fcards.length - 1; fcount.textContent = COLS[i][0] + ' · ' + (i + 1) + '/' + fcards.length; full.style.setProperty('--tx', light(COLS[i][1]) ? '#3A2418' : '#FFF6E6'); full.style.background = COLS[i][1]; const m = document.querySelector('meta[name=theme-color]'); if (m) m.content = COLS[i][1]; };
   frail.addEventListener('scroll', () => { const i = Math.round(frail.scrollLeft / frail.clientWidth); if (i !== fcur) fupd(i); }, { passive: true });
   FP.onclick = () => fgo(fcur - 1); FN.onclick = () => fgo(fcur + 1);
-  const openFull = () => { full.hidden = false; document.body.classList.add('dc-lock'); const i = pick[cur]; frail.scrollLeft = i * frail.clientWidth; fupd(i); document.getElementById('dcClose').focus(); };
-  const closeFull = () => { full.hidden = true; document.body.classList.remove('dc-lock'); const f = Math.floor(fcur / 4); setShade(fcur); go(f); document.getElementById('dcEye').focus(); };
+  const openFull = () => {
+    full.hidden = false; document.body.classList.add('dc-lock');
+    const i = pick[cur]; frail.scrollLeft = i * frail.clientWidth; fupd(i);
+    fhint.classList.remove('hide'); clearTimeout(hintT); hintT = setTimeout(() => fhint.classList.add('hide'), 3500);
+    try { if (full.requestFullscreen) full.requestFullscreen().catch(() => {}); } catch (e) {}
+    document.getElementById('dcClose').focus();
+  };
+  const closeFull = () => {
+    full.hidden = true; document.body.classList.remove('dc-lock');
+    try { if (document.fullscreenElement) document.exitFullscreen(); } catch (e) {}
+    setShade(fcur); go(Math.floor(fcur / 4)); document.getElementById('dcEye').focus();
+  };
+  document.addEventListener('fullscreenchange', () => { if (!document.fullscreenElement && !full.hidden) closeFull(); });
   document.getElementById('dcEye').onclick = openFull; document.getElementById('dcClose').onclick = closeFull;
   document.addEventListener('keydown', e => { if (full.hidden) return; if (e.key === 'Escape') closeFull(); if (e.key === 'ArrowLeft') fgo(fcur - 1); if (e.key === 'ArrowRight') fgo(fcur + 1); });
   const sec = document.querySelector('.dress');
@@ -581,7 +594,7 @@ if (LANG === 'en') {
     document.querySelector('.dress .eyebrow').textContent = 'Outfits · Sunday 26 December';
     P.setAttribute('aria-label', 'Previous colour'); N.setAttribute('aria-label', 'Next colour');
     FP.setAttribute('aria-label', 'Previous colour'); FN.setAttribute('aria-label', 'Next colour');
-    document.getElementById('dcEye').setAttribute('aria-label', 'View full screen'); document.getElementById('dcClose').setAttribute('aria-label', 'Close'); full.setAttribute('aria-label', 'All colours');
+    document.getElementById('dcEye').setAttribute('aria-label', 'Fill the screen with the colour'); fhint.textContent = 'Hold your phone against your outfit to compare'; document.getElementById('dcClose').setAttribute('aria-label', 'Close'); full.setAttribute('aria-label', 'All colours');
   }
 }
 </script>
