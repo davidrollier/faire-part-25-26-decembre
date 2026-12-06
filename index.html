@@ -272,7 +272,7 @@ html,body{background:#F3DF91}
   <section class="dress pad center" aria-labelledby="t-dress">
     <span class="eyebrow">Dress code</span>
     <h2 id="t-dress">Couleurs des invités</h2>
-    <p class="lede" id="dcLede">Doré, rouge berry, rosewater, vert ou beige. Le blanc est réservé aux mariés.</p>
+    <p class="lede" id="dcLede">Doré, rouge berry, rosewater, vert olive ou beige. Le blanc est réservé aux mariés.</p>
     <div class="dc-wrap">
       <button type="button" class="dc-arr prev" id="dcPrev" aria-label="Couleur précédente">‹</button>
       <div class="dc-rail" id="dcRail"></div>
@@ -451,8 +451,8 @@ if (LANG === 'en') {
 /* Couleurs des invités : carrousel avec flèches, glisser et bulles */
 {
   const EN = window.LANG === 'en';
-  const COLS = EN ? [['Gold','#D8AE52'],['Berry','#7E1E40'],['Rosewater','#F0BBB2'],['Green','#1F5E4A'],['Beige','#D9C4A0']]
-                  : [['Doré','#D8AE52'],['Berry','#7E1E40'],['Rosewater','#F0BBB2'],['Vert','#1F5E4A'],['Beige','#D9C4A0']];
+  const COLS = EN ? [['Gold','#D8AE52'],['Berry','#7E1E40'],['Rosewater','#F0BBB2'],['Olive green','#6E6F30'],['Beige','#D9C4A0']]
+                  : [['Doré','#D8AE52'],['Berry','#7E1E40'],['Rosewater','#F0BBB2'],['Vert olive','#6E6F30'],['Beige','#D9C4A0']];
   const rail = document.getElementById('dcRail'), pal = document.getElementById('dcPal');
   const P = document.getElementById('dcPrev'), N = document.getElementById('dcNext');
   const cards = [], btns = [];
@@ -471,7 +471,7 @@ if (LANG === 'en') {
   upd(0);
   if (EN) {
     document.getElementById('t-dress').textContent = 'Guest colours';
-    document.getElementById('dcLede').textContent = 'Gold, berry red, rosewater blush, green or beige. White is reserved for the bride and groom.';
+    document.getElementById('dcLede').textContent = 'Gold, berry red, rosewater blush, olive green or beige. White is reserved for the bride and groom.';
     P.setAttribute('aria-label', 'Previous colour'); N.setAttribute('aria-label', 'Next colour');
   }
 }
