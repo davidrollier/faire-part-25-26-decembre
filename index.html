@@ -195,6 +195,22 @@ form .btn{justify-self:center;margin-top:.4rem}
 .dc-pal .dc-shades button.vis{display:flex}
 .dc-pal button{width:34px;height:34px;border-radius:50%;border:0;padding:0;cursor:pointer;background:var(--c);box-shadow:inset 0 -5px 10px rgba(0,0,0,.14),0 0 0 3px var(--paper),0 0 0 4px var(--gold-soft)}
 .dc-pal button.on{box-shadow:inset 0 -5px 10px rgba(0,0,0,.14),0 0 0 3px var(--paper),0 0 0 5px var(--kumkum)}
+/* Essayage compact : sélecteurs, mannequins, couleurs et variantes tiennent dans un écran de téléphone */
+.dc-switches{flex-wrap:nowrap;gap:.5rem;margin-top:.8rem;scroll-margin-top:10px}
+.dc-switches .who{font-size:.6rem;margin-bottom:.15rem}
+.dc-switch button{font-size:.64rem;letter-spacing:.08em;padding:.4rem .7rem;min-height:34px}
+.dc-wrap{margin-top:.5rem}
+.dc-looks{max-width:min(330px,calc(52vh / 1.56));max-width:min(330px,calc(52svh / 1.56))}
+.dress.wf2 .dc-looks{max-width:min(100%,calc(52vh / 1.23));max-width:min(100%,calc(52svh / 1.23))}
+.dc-arr{width:40px;height:40px;font-size:1.7rem}
+.dc-name{margin:.25rem 0 0;font-size:1.6rem}
+.dc-pal{margin-top:.35rem}
+.dc-pal .dc-fam button{width:36px;height:36px}
+.dc-fam{gap:14px}
+.dc-shades{margin-top:.55rem;min-height:62px;gap:7px}
+.dc-pal .dc-shades button{width:62px;height:62px;border-radius:10px;padding:3px 0 1px}
+.dc-shades .dc-looks{width:38px;max-width:none}
+.dress.wf2 .dc-shades .dc-looks{width:52px;max-width:none}
 
 /* Footer */
 .end .names{font-size:3rem}
@@ -298,7 +314,7 @@ html,body{background:#F3DF91}
     <span class="eyebrow">Dress code</span>
     <h2 id="t-dress">Couleurs des invités</h2>
     <p class="lede" id="dcLede">Dans les tons berry, blush pink ou vert olive. Le blanc est réservé aux mariés.</p>
-    <div class="dc-switches">
+    <div class="dc-switches" id="essayage">
       <div><span class="who" id="dcWhoF">Elle</span><div class="dc-switch" role="group" aria-labelledby="dcWhoF"><button type="button" id="dcF1" aria-pressed="true">Saree</button><button type="button" id="dcF2" aria-pressed="false">Lehenga</button></div></div>
       <div><span class="who" id="dcWhoH">Lui</span><div class="dc-switch" role="group" aria-labelledby="dcWhoH"><button type="button" id="dcH1" aria-pressed="true">Kurta</button><button type="button" id="dcH2" aria-pressed="false">Costume</button></div></div>
     </div>
