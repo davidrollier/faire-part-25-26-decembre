@@ -187,9 +187,12 @@ form .btn{justify-self:center;margin-top:.4rem}
 .dc-pal{margin:1rem auto 0;padding:0}
 .dc-fam,.dc-shades{display:flex;justify-content:center;gap:16px}
 .dc-pal .dc-fam button{width:46px;height:46px}
-.dc-shades{gap:10px;margin-top:.8rem;min-height:30px}
-.dc-pal .dc-shades button{width:26px;height:26px;display:none}
-.dc-pal .dc-shades button.vis{display:block}
+.dc-shades{gap:8px;margin-top:.9rem;min-height:78px}
+.dc-pal .dc-shades button{width:76px;height:76px;border-radius:12px;display:none;background:rgba(252,241,194,.7);box-shadow:0 0 0 1px var(--gold-soft);overflow:hidden;align-items:flex-end;justify-content:center;padding:4px 0 2px}
+.dc-pal .dc-shades button.on{box-shadow:0 0 0 2px var(--kumkum)}
+.dc-shades .dc-looks{width:48px;margin:0;pointer-events:none}
+.dress.wf2 .dc-shades .dc-looks{width:64px}
+.dc-pal .dc-shades button.vis{display:flex}
 .dc-pal button{width:34px;height:34px;border-radius:50%;border:0;padding:0;cursor:pointer;background:var(--c);box-shadow:inset 0 -5px 10px rgba(0,0,0,.14),0 0 0 3px var(--paper),0 0 0 4px var(--gold-soft)}
 .dc-pal button.on{box-shadow:inset 0 -5px 10px rgba(0,0,0,.14),0 0 0 3px var(--paper),0 0 0 5px var(--kumkum)}
 
@@ -492,6 +495,7 @@ if (LANG === 'en') {
     d.innerHTML = '<div class="dc-looks"><figure class="dc-look f f1"><img src="media/femme.webp" width="476" height="1533" loading="lazy" alt="' + (EN ? 'Woman in a saree, ' : 'Femme en saree, ') + L() + '"><span class="tint"></span></figure><figure class="dc-look f f2"><img src="media/femme2.webp" width="899" height="1532" loading="lazy" alt="' + (EN ? 'Woman in a lehenga, ' : 'Femme en lehenga, ') + L() + '"><span class="tint"></span></figure><figure class="dc-look h h1"><img src="media/homme.webp" width="512" height="1536" loading="lazy" alt="' + (EN ? 'Man in a kurta, ' : 'Homme en kurta, ') + L() + '"><span class="tint"></span></figure><figure class="dc-look h h2"><img src="media/homme2.webp" width="517" height="1536" loading="lazy" alt="' + (EN ? 'Man in a bandhgala suit, ' : 'Homme en costume bandhgala, ') + L() + '"><span class="tint"></span></figure></div><p class="dc-name">' + name + '</p>';
     rail.appendChild(d); cards.push(d);
     const b = document.createElement('button'); b.type = 'button'; b.style.setProperty('--c', c); b.setAttribute('aria-label', name);
+    b.innerHTML = d.querySelector('.dc-looks').outerHTML; b.querySelectorAll('img').forEach(im => im.alt = '');
     b.onclick = () => go(i); shades.appendChild(b); btns.push(b);
   });
   let cur = 0;
