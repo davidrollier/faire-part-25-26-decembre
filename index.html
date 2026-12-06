@@ -160,13 +160,21 @@ form .btn{justify-self:center;margin-top:.4rem}
 /* Largeurs calculées pour que le monsieur soit ~6 % plus grand que la dame (images de proportions différentes) */
 .dc-look.f{width:45.9%}.dc-look.h{width:52.1%}
 .dc-look img{width:100%;height:auto;display:block}
-/* Tenue 2 : lehenga + costume bandhgala (image de la dame plus large) */
-.dc-looks.o2{display:none;max-width:100%}
-.dress.t2 .dc-looks.o1{display:none}.dress.t2 .dc-looks.o2{display:flex}
-.dc-looks.o2{gap:0}.dc-looks.o2 .dc-look.f{width:68%}.dc-looks.o2 .dc-look.h{width:41.5%;margin-left:-9.5%}
-.dc-looks.o2 .dc-look.f .tint{-webkit-mask-image:url(media/femme2-tenue.png);mask-image:url(media/femme2-tenue.png)}
-.dc-looks.o2 .dc-look.h .tint{-webkit-mask-image:url(media/homme2-tenue.png);mask-image:url(media/homme2-tenue.png)}
-.dc-switch{display:inline-flex;margin-top:1.1rem;border:1px solid var(--gold-soft);border-radius:99px;padding:3px;background:rgba(252,241,194,.6)}
+/* Tenues indépendantes : dame (saree / lehenga) et monsieur (kurta / costume). Largeurs calculées pour que le monsieur soit ~6 % plus grand */
+.dc-look.f2,.dc-look.h2{display:none}
+.dress.wf2 .dc-look.f1,.dress.wh2 .dc-look.h1{display:none}
+.dress.wf2 .dc-look.f2,.dress.wh2 .dc-look.h2{display:block}
+.dress.wh2 .dc-look.h2{width:52.4%}
+.dress.wh2 .dc-look.f1{width:45.6%}
+.dress.wf2 .dc-looks{max-width:100%;gap:0}
+.dress.wf2 .dc-look.f2{width:68%}
+.dress.wf2 .dc-look.h1{width:41.1%;margin-left:-9.1%}
+.dress.wf2 .dc-look.h2{width:41.5%;margin-left:-9.5%}
+.dc-look.f2 .tint{-webkit-mask-image:url(media/femme2-tenue.png)!important;mask-image:url(media/femme2-tenue.png)!important}
+.dc-look.h2 .tint{-webkit-mask-image:url(media/homme2-tenue.png)!important;mask-image:url(media/homme2-tenue.png)!important}
+.dc-switches{display:flex;justify-content:center;flex-wrap:wrap;gap:.5rem .8rem;margin-top:1.1rem}
+.dc-switches .who{display:block;font-family:var(--f-display);font-size:.66rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:.25rem}
+.dc-switch{display:inline-flex;border:1px solid var(--gold-soft);border-radius:99px;padding:3px;background:rgba(252,241,194,.6)}
 .dc-switch button{border:0;background:none;font-family:var(--f-display);font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-soft);padding:.55rem 1rem;border-radius:99px;cursor:pointer;min-height:40px}
 .dc-switch button[aria-pressed="true"]{background:var(--kumkum);color:#FCF1C2}
 .dc-look .tint{position:absolute;inset:0;background:var(--c);mix-blend-mode:multiply;-webkit-mask-size:100% 100%;mask-size:100% 100%;pointer-events:none}
@@ -282,7 +290,10 @@ html,body{background:#F3DF91}
     <span class="eyebrow">Dress code</span>
     <h2 id="t-dress">Couleurs des invités</h2>
     <p class="lede" id="dcLede">Dans les tons berry, blush pink ou vert olive. Le blanc est réservé aux mariés.</p>
-    <div class="dc-switch" role="group" aria-label="Tenue"><button type="button" id="dcT1" aria-pressed="true">Saree &amp; kurta</button><button type="button" id="dcT2" aria-pressed="false">Lehenga &amp; costume</button></div>
+    <div class="dc-switches">
+      <div><span class="who" id="dcWhoF">Elle</span><div class="dc-switch" role="group" aria-labelledby="dcWhoF"><button type="button" id="dcF1" aria-pressed="true">Saree</button><button type="button" id="dcF2" aria-pressed="false">Lehenga</button></div></div>
+      <div><span class="who" id="dcWhoH">Lui</span><div class="dc-switch" role="group" aria-labelledby="dcWhoH"><button type="button" id="dcH1" aria-pressed="true">Kurta</button><button type="button" id="dcH2" aria-pressed="false">Costume</button></div></div>
+    </div>
     <div class="dc-wrap">
       <button type="button" class="dc-arr prev" id="dcPrev" aria-label="Couleur précédente">‹</button>
       <div class="dc-rail" id="dcRail"></div>
@@ -469,8 +480,7 @@ if (LANG === 'en') {
   COLS.forEach(([name, c], i) => {
     const d = document.createElement('div'); d.className = 'dc-card'; d.style.setProperty('--c', c);
     const L = (n) => name.toLowerCase();
-    d.innerHTML = '<div class="dc-looks o1"><figure class="dc-look f"><img src="media/femme.webp" width="476" height="1533" loading="lazy" alt="' + (EN ? 'Woman in a saree, ' : 'Femme en saree, ') + L() + '"><span class="tint"></span></figure><figure class="dc-look h"><img src="media/homme.webp" width="512" height="1536" loading="lazy" alt="' + (EN ? 'Man in a kurta, ' : 'Homme en kurta, ') + L() + '"><span class="tint"></span></figure></div>'
-      + '<div class="dc-looks o2"><figure class="dc-look f"><img src="media/femme2.webp" width="899" height="1532" loading="lazy" alt="' + (EN ? 'Woman in a lehenga, ' : 'Femme en lehenga, ') + L() + '"><span class="tint"></span></figure><figure class="dc-look h"><img src="media/homme2.webp" width="517" height="1536" loading="lazy" alt="' + (EN ? 'Man in a bandhgala suit, ' : 'Homme en costume bandhgala, ') + L() + '"><span class="tint"></span></figure></div><p class="dc-name">' + name + '</p>';
+    d.innerHTML = '<div class="dc-looks"><figure class="dc-look f f1"><img src="media/femme.webp" width="476" height="1533" loading="lazy" alt="' + (EN ? 'Woman in a saree, ' : 'Femme en saree, ') + L() + '"><span class="tint"></span></figure><figure class="dc-look f f2"><img src="media/femme2.webp" width="899" height="1532" loading="lazy" alt="' + (EN ? 'Woman in a lehenga, ' : 'Femme en lehenga, ') + L() + '"><span class="tint"></span></figure><figure class="dc-look h h1"><img src="media/homme.webp" width="512" height="1536" loading="lazy" alt="' + (EN ? 'Man in a kurta, ' : 'Homme en kurta, ') + L() + '"><span class="tint"></span></figure><figure class="dc-look h h2"><img src="media/homme2.webp" width="517" height="1536" loading="lazy" alt="' + (EN ? 'Man in a bandhgala suit, ' : 'Homme en costume bandhgala, ') + L() + '"><span class="tint"></span></figure></div><p class="dc-name">' + name + '</p>';
     rail.appendChild(d); cards.push(d);
     const b = document.createElement('button'); b.type = 'button'; b.style.setProperty('--c', c); b.setAttribute('aria-label', name);
     b.onclick = () => go(i); pal.appendChild(b); btns.push(b);
@@ -481,11 +491,12 @@ if (LANG === 'en') {
   P.onclick = () => go(cur - 1); N.onclick = () => go(cur + 1);
   rail.addEventListener('scroll', () => { const i = Math.round(rail.scrollLeft / rail.clientWidth); if (i !== cur) upd(i); }, { passive: true });
   upd(0);
-  const sec = document.querySelector('.dress'), T1 = document.getElementById('dcT1'), T2 = document.getElementById('dcT2');
-  const setT = (two) => { sec.classList.toggle('t2', two); T1.setAttribute('aria-pressed', !two); T2.setAttribute('aria-pressed', two); };
-  T1.onclick = () => setT(false); T2.onclick = () => setT(true);
+  const sec = document.querySelector('.dress');
+  const sw = (b1, b2, cls) => { const set = two => { sec.classList.toggle(cls, two); b1.setAttribute('aria-pressed', !two); b2.setAttribute('aria-pressed', two); }; b1.onclick = () => set(false); b2.onclick = () => set(true); };
+  const F1 = document.getElementById('dcF1'), F2 = document.getElementById('dcF2'), H1 = document.getElementById('dcH1'), H2 = document.getElementById('dcH2');
+  sw(F1, F2, 'wf2'); sw(H1, H2, 'wh2');
   if (EN) {
-    T2.textContent = 'Lehenga & suit'; document.querySelector('.dc-switch').setAttribute('aria-label', 'Outfit');
+    document.getElementById('dcWhoF').textContent = 'Her'; document.getElementById('dcWhoH').textContent = 'Him'; H2.textContent = 'Suit';
     document.getElementById('t-dress').textContent = 'Guest colours';
     document.getElementById('dcLede').textContent = 'In shades of berry, blush pink or olive green. White is reserved for the bride and groom.';
     P.setAttribute('aria-label', 'Previous colour'); N.setAttribute('aria-label', 'Next colour');
