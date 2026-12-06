@@ -156,7 +156,9 @@ form .btn{justify-self:center;margin-top:.4rem}
 .dc-rail::-webkit-scrollbar{display:none}
 .dc-card{flex:0 0 100%;scroll-snap-align:center;--c:#D8AE52}
 .dc-looks{display:flex;justify-content:center;align-items:flex-end;gap:2%;margin:0 auto;max-width:330px}
-.dc-look{position:relative;margin:0;width:48%}
+.dc-look{position:relative;margin:0}
+/* Largeurs calculées pour que le monsieur soit ~6 % plus grand que la dame (images de proportions différentes) */
+.dc-look.f{width:45.9%}.dc-look.h{width:52.1%}
 .dc-look img{width:100%;height:auto;display:block}
 .dc-look .tint{position:absolute;inset:0;background:var(--c);mix-blend-mode:multiply;-webkit-mask-size:100% 100%;mask-size:100% 100%;pointer-events:none}
 .dc-look.f .tint{-webkit-mask-image:url(media/femme-tenue.png);mask-image:url(media/femme-tenue.png)}
