@@ -484,25 +484,35 @@ if (LANG === 'en') {
                   : [['Berry', '#7E1E40'], ['Berry vin', '#5E1530'], ['Framboise', '#8E2342'], ['Berry rosé', '#9A3456'], ['Blush pink', '#F6B8BC'], ['Blush clair', '#F9CDCF'], ['Blush pêche', '#F5BDB1'], ['Vieux rose', '#E2A1A6'], ['Vert olive', '#6E6F30'], ['Olive sauge', '#8B8E52'], ['Olive doré', '#7D7A35'], ['Olive foncé', '#4E5124']];
   const rail = document.getElementById('dcRail'), pal = document.getElementById('dcPal');
   const P = document.getElementById('dcPrev'), N = document.getElementById('dcNext');
-  const cards = [], btns = [], fams = [];
+  /* Le carrousel ne passe que par les 3 couleurs ; les vignettes choisissent la variante de la couleur affichée */
+  const cards = [], btns = [], fams = [], pick = [0, 4, 8];
   const fam = document.createElement('div'); fam.className = 'dc-fam';
   const shades = document.createElement('div'); shades.className = 'dc-shades';
   pal.append(fam, shades);
-  [0, 4, 8].forEach(k => { const b = document.createElement('button'); b.type = 'button'; b.style.setProperty('--c', COLS[k][1]); b.setAttribute('aria-label', COLS[k][0]); b.onclick = () => go(k); fam.appendChild(b); fams.push(b); });
-  COLS.forEach(([name, c], i) => {
-    const d = document.createElement('div'); d.className = 'dc-card'; d.style.setProperty('--c', c);
-    const L = (n) => name.toLowerCase();
-    d.innerHTML = '<div class="dc-looks"><figure class="dc-look f f1"><img src="media/femme.webp" width="476" height="1533" loading="lazy" alt="' + (EN ? 'Woman in a saree, ' : 'Femme en saree, ') + L() + '"><span class="tint"></span></figure><figure class="dc-look f f2"><img src="media/femme2.webp" width="899" height="1532" loading="lazy" alt="' + (EN ? 'Woman in a lehenga, ' : 'Femme en lehenga, ') + L() + '"><span class="tint"></span></figure><figure class="dc-look h h1"><img src="media/homme.webp" width="512" height="1536" loading="lazy" alt="' + (EN ? 'Man in a kurta, ' : 'Homme en kurta, ') + L() + '"><span class="tint"></span></figure><figure class="dc-look h h2"><img src="media/homme2.webp" width="517" height="1536" loading="lazy" alt="' + (EN ? 'Man in a bandhgala suit, ' : 'Homme en costume bandhgala, ') + L() + '"><span class="tint"></span></figure></div><p class="dc-name">' + name + '</p>';
+  const looks = (alt) => '<div class="dc-looks"><figure class="dc-look f f1"><img src="media/femme.webp" width="476" height="1533" loading="lazy" alt="' + (alt ? (EN ? 'Woman in a saree' : 'Femme en saree') : '') + '"><span class="tint"></span></figure><figure class="dc-look f f2"><img src="media/femme2.webp" width="899" height="1532" loading="lazy" alt="' + (alt ? (EN ? 'Woman in a lehenga' : 'Femme en lehenga') : '') + '"><span class="tint"></span></figure><figure class="dc-look h h1"><img src="media/homme.webp" width="512" height="1536" loading="lazy" alt="' + (alt ? (EN ? 'Man in a kurta' : 'Homme en kurta') : '') + '"><span class="tint"></span></figure><figure class="dc-look h h2"><img src="media/homme2.webp" width="517" height="1536" loading="lazy" alt="' + (alt ? (EN ? 'Man in a bandhgala suit' : 'Homme en costume bandhgala') : '') + '"><span class="tint"></span></figure></div>';
+  [0, 4, 8].forEach((k, f) => {
+    const d = document.createElement('div'); d.className = 'dc-card'; d.style.setProperty('--c', COLS[k][1]);
+    d.innerHTML = looks(true) + '<p class="dc-name">' + COLS[k][0] + '</p>';
     rail.appendChild(d); cards.push(d);
-    const b = document.createElement('button'); b.type = 'button'; b.style.setProperty('--c', c); b.setAttribute('aria-label', name);
-    b.innerHTML = d.querySelector('.dc-looks').outerHTML; b.querySelectorAll('img').forEach(im => im.alt = '');
-    b.onclick = () => go(i); shades.appendChild(b); btns.push(b);
+    const b = document.createElement('button'); b.type = 'button'; b.style.setProperty('--c', COLS[k][1]); b.setAttribute('aria-label', COLS[k][0]);
+    b.onclick = () => go(f); fam.appendChild(b); fams.push(b);
   });
+  COLS.forEach(([name, c], i) => {
+    const b = document.createElement('button'); b.type = 'button'; b.style.setProperty('--c', c); b.setAttribute('aria-label', name);
+    b.innerHTML = looks(false);
+    b.onclick = () => setShade(i); shades.appendChild(b); btns.push(b);
+  });
+  function setShade(i) {
+    const f = Math.floor(i / 4), d = cards[f]; pick[f] = i;
+    d.style.setProperty('--c', COLS[i][1]); d.querySelector('.dc-name').textContent = COLS[i][0];
+    fams[f].style.setProperty('--c', COLS[i][1]); fams[f].setAttribute('aria-label', COLS[i][0]);
+    upd(cur);
+  }
   let cur = 0;
-  function go(i) { i = Math.max(0, Math.min(cards.length - 1, i)); rail.scrollTo({ left: cards[i].offsetLeft - rail.offsetLeft, behavior: 'smooth' }); }
-  function upd(i) { cur = i; P.disabled = i === 0; N.disabled = i === cards.length - 1; const f = Math.floor(i / 4); fams.forEach((b, j) => b.classList.toggle('on', j === f)); btns.forEach((b, j) => { b.classList.toggle('on', j === i); b.classList.toggle('vis', Math.floor(j / 4) === f); }); }
+  function go(f) { f = Math.max(0, Math.min(cards.length - 1, f)); rail.scrollTo({ left: cards[f].offsetLeft - rail.offsetLeft, behavior: 'smooth' }); }
+  function upd(f) { cur = f; P.disabled = f === 0; N.disabled = f === cards.length - 1; fams.forEach((b, j) => b.classList.toggle('on', j === f)); btns.forEach((b, j) => { b.classList.toggle('on', j === pick[f]); b.classList.toggle('vis', Math.floor(j / 4) === f); b.setAttribute('aria-pressed', j === pick[f]); }); }
   P.onclick = () => go(cur - 1); N.onclick = () => go(cur + 1);
-  rail.addEventListener('scroll', () => { const i = Math.round(rail.scrollLeft / rail.clientWidth); if (i !== cur) upd(i); }, { passive: true });
+  rail.addEventListener('scroll', () => { const f = Math.round(rail.scrollLeft / rail.clientWidth); if (f !== cur) upd(f); }, { passive: true });
   upd(0);
   const sec = document.querySelector('.dress');
   const sw = (b1, b2, cls) => { const set = two => { sec.classList.toggle(cls, two); b1.setAttribute('aria-pressed', !two); b2.setAttribute('aria-pressed', two); }; b1.onclick = () => set(false); b2.onclick = () => set(true); };
